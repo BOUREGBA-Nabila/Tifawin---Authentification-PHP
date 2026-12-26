@@ -16,7 +16,7 @@ Fonctionnalités
 Technologies utilisées
 
 - PHP
-- SQL / MySQL
+- SQL 
 - PDO
 - HTML
 - CSS
