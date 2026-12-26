@@ -1,0 +1,297 @@
+/* ================================================================
+   Tifawin — feuille de style commune
+   Zellige + rouge de Fès + or. Une seule feuille pour toutes les pages.
+   ================================================================ */
+@import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,700;12..96,800&display=swap');
+
+:root {
+  --chaux:    #F4EEEE;   /* mur à la chaux, légèrement rosé */
+  --papier:   #FFFCFB;
+  --rouge:    #A3162D;   /* rouge de Fès */
+  --nuit:     #3B0A14;   /* bordeaux presque noir, texte */
+  --safran:   #F2B21B;   /* or / lumière */
+  --turquoise:#1F8F5F;   /* succès */
+  --brique:   #E0401F;   /* danger */
+  --trait:    #E3CFD2;
+  --muted:    #82585F;
+
+  --font: 'Bricolage Grotesque', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --r-field: 10px;
+  --r-card: 22px;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  font-family: var(--font);
+  font-size: 1.0625rem;
+  line-height: 1.55;
+  color: var(--nuit);
+  background: var(--chaux);
+}
+h1, h2, h3 { line-height: 1.05; letter-spacing: -0.02em; margin: 0; }
+a { color: var(--rouge); text-underline-offset: 3px; text-decoration-thickness: 2px; }
+a:hover { color: var(--nuit); }
+:focus-visible { outline: 3px solid var(--safran); outline-offset: 3px; }
+
+/* ---------- zellige : étoile à 8 branches en motif ---------- */
+:root {
+  --zellige: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96' viewBox='0 0 96 96' fill='none' stroke='%23ffffff' stroke-opacity='.16' stroke-width='1.4'%3E%3Crect x='24' y='24' width='48' height='48'/%3E%3Crect x='24' y='24' width='48' height='48' transform='rotate(45 48 48)'/%3E%3Ccircle cx='48' cy='48' r='9'/%3E%3Cpath d='M0 0 L12 12 M96 0 L84 12 M0 96 L12 84 M96 96 L84 84'/%3E%3C/svg%3E");
+}
+
+/* ================================================================
+   Pages d'authentification (login / inscription)
+   ================================================================ */
+.auth {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+}
+
+.scene {
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 50% 46%, rgba(242,178,27,.30), transparent 46%),
+    var(--zellige) center / 96px 96px,
+    linear-gradient(160deg, var(--rouge), var(--nuit) 96%);
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: clamp(28px, 4vw, 56px);
+}
+.wordmark {
+  font-size: clamp(2.6rem, 6vw, 5.2rem);
+  font-weight: 800;
+  letter-spacing: -0.045em;
+  line-height: .9;
+  position: relative;
+  z-index: 2;
+}
+.scene p {
+  margin: 0;
+  max-width: 28ch;
+  color: #F6D9DC;
+  font-size: 1.1rem;
+  position: relative;
+  z-index: 2;
+}
+
+/* La lanterne : l'élément mémorable. Deux carrés = étoile à 8 branches. */
+.lantern {
+  position: absolute;
+  left: 50%; top: 46%;
+  width: min(46vmin, 420px);
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  z-index: 1;
+  pointer-events: none;
+}
+.lantern::before, .lantern::after {
+  content: "";
+  position: absolute; inset: 14%;
+  border: 3px solid var(--safran);
+  background: rgba(242,178,27,.10);
+  box-shadow: 0 0 40px rgba(242,178,27,.55), inset 0 0 40px rgba(242,178,27,.35);
+}
+.lantern::after { rotate: 45deg; }
+.lantern i {
+  position: absolute; inset: 38%;
+  border-radius: 50%;
+  background: radial-gradient(circle, #fff 0 18%, var(--safran) 55%, transparent 72%);
+  filter: blur(2px);
+}
+.lantern { animation: allume 1.6s cubic-bezier(.2,.8,.2,1) both; }
+.lantern i { animation: respire 4.5s ease-in-out 1.6s infinite; }
+@keyframes allume {
+  from { opacity: 0; rotate: -45deg; scale: .55; }
+  to   { opacity: 1; rotate: 0deg;   scale: 1; }
+}
+@keyframes respire {
+  50% { transform: scale(1.25); opacity: .8; }
+}
+
+.panel {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(24px, 5vw, 64px);
+}
+.panel-inner { width: 100%; max-width: 400px; }
+.panel h1 {
+  font-size: clamp(2.2rem, 4vw, 3rem);
+  font-weight: 800;
+}
+.panel .sous {
+  margin: 12px 0 32px;
+  color: var(--muted);
+}
+
+/* ---------- formulaires ---------- */
+.field { margin-bottom: 20px; }
+label {
+  display: block;
+  font-weight: 700;
+  font-size: .95rem;
+  margin-bottom: 7px;
+}
+input[type="text"], input[type="email"], input[type="password"] {
+  width: 100%;
+  font: inherit;
+  color: var(--nuit);
+  background: var(--papier);
+  border: 2px solid var(--trait);
+  border-radius: var(--r-field);
+  padding: 13px 15px;
+  transition: border-color .15s, box-shadow .15s;
+}
+input::placeholder { color: #B79AA0; }
+input:hover { border-color: #CBA7AD; }
+input:focus {
+  outline: none;
+  border-color: var(--rouge);
+  box-shadow: 0 0 0 4px rgba(163,22,45,.18);
+}
+.hint { margin: 7px 0 0; font-size: .88rem; color: var(--muted); }
+
+.btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 100%;
+  font: inherit; font-weight: 700;
+  color: #fff;
+  background: var(--rouge);
+  border: 2px solid var(--nuit);
+  border-radius: var(--r-field);
+  padding: 14px 20px;
+  cursor: pointer;
+  box-shadow: 5px 5px 0 var(--safran);
+  transition: transform .12s, box-shadow .12s;
+}
+.btn:hover { transform: translate(2px, 2px); box-shadow: 3px 3px 0 var(--safran); }
+.btn:active { transform: translate(5px, 5px); box-shadow: 0 0 0 var(--safran); }
+
+.alt { margin-top: 28px; color: var(--muted); }
+.alt a { font-weight: 700; }
+
+/* messages */
+.msg {
+  display: flex; gap: 10px; align-items: flex-start;
+  margin: 0 0 24px;
+  padding: 13px 16px;
+  border-radius: var(--r-field);
+  border: 2px solid;
+  font-weight: 500;
+}
+.msg.erreur { background: #FDEBE6; border-color: var(--brique); color: #8A260F; }
+.msg.succes { background: #E4F5EC; border-color: var(--turquoise); color: #146642; }
+
+/* ================================================================
+   Espace membre (profil)
+   ================================================================ */
+.top {
+  position: relative;
+  background:
+    var(--zellige) center / 96px 96px,
+    linear-gradient(160deg, var(--rouge), var(--nuit));
+  color: #fff;
+  padding: 22px 0 120px;
+}
+.top nav {
+  display: flex; align-items: center; justify-content: space-between;
+  max-width: 1040px; margin: 0 auto;
+  padding: 0 clamp(20px, 5vw, 64px);
+}
+.top .wordmark-sm { font-weight: 800; font-size: 1.5rem; letter-spacing: -0.04em; display: flex; align-items: center; gap: 10px; }
+.top .wordmark-sm::before {
+  content: ""; width: 18px; height: 18px;
+  background: var(--safran);
+  clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%);
+  box-shadow: 0 0 18px var(--safran);
+}
+.top .quitter {
+  color: #fff; font-weight: 700; text-decoration: none;
+  border: 2px solid rgba(255,255,255,.55); border-radius: 999px;
+  padding: 8px 18px;
+  transition: background .15s, color .15s;
+}
+.top .quitter:hover { background: #fff; color: var(--nuit); }
+
+.page { max-width: 1040px; margin: -88px auto 64px; padding: 0 clamp(20px, 5vw, 64px); position: relative; }
+.page > h1 { color: #fff; font-size: clamp(2rem, 5vw, 3.4rem); font-weight: 800; margin-bottom: 28px; }
+
+.grid { display: grid; grid-template-columns: repeat(12, 1fr); gap: 22px; }
+.card {
+  background: var(--papier);
+  border: 2px solid var(--nuit);
+  border-radius: var(--r-card);
+  padding: clamp(20px, 3vw, 32px);
+}
+.card h2 { font-size: 1.35rem; font-weight: 800; margin-bottom: 18px; }
+.card.identite { grid-column: span 7; box-shadow: 8px 8px 0 var(--safran); }
+.card.mdp      { grid-column: span 5; }
+.card.journal  { grid-column: span 12; }
+.card.danger   { grid-column: span 12; border-color: var(--brique); display: flex; gap: 20px; align-items: center; justify-content: space-between; flex-wrap: wrap; }
+.card.danger h2 { color: var(--brique); margin-bottom: 4px; }
+.card.danger p { margin: 0; color: var(--muted); }
+
+/* carte d'identité */
+.avatar {
+  width: 72px; height: 72px;
+  display: grid; place-items: center;
+  background: var(--rouge); color: #fff;
+  font-size: 2rem; font-weight: 800;
+  clip-path: polygon(50% 0, 62% 24%, 85% 15%, 76% 38%, 100% 50%, 76% 62%, 85% 85%, 62% 76%, 50% 100%, 38% 76%, 15% 85%, 24% 62%, 0 50%, 24% 38%, 15% 15%, 38% 24%);
+  flex: none;
+}
+.identite .tete { display: flex; align-items: center; gap: 18px; margin-bottom: 22px; }
+.identite .tete strong { display: block; font-size: 1.6rem; letter-spacing: -0.02em; line-height: 1.1; }
+.identite dl { margin: 0; display: grid; grid-template-columns: 9.5rem 1fr; gap: 12px 16px; }
+.identite dt { color: var(--muted); font-weight: 500; }
+.identite dd { margin: 0; font-weight: 700; overflow-wrap: anywhere; }
+
+.btn.inline { width: auto; }
+.btn.danger { background: var(--brique); box-shadow: 5px 5px 0 var(--nuit); width: auto; }
+.btn.danger:hover { box-shadow: 3px 3px 0 var(--nuit); }
+
+/* journal : chronologie */
+.journal ol { list-style: none; margin: 0; padding: 0 0 0 6px; border-left: 3px solid var(--trait); }
+.journal li {
+  position: relative;
+  display: grid; grid-template-columns: 11.5rem auto 1fr; gap: 14px; align-items: center;
+  padding: 10px 0 10px 24px;
+}
+.journal li::before {
+  content: ""; position: absolute; left: -11px; top: 50%; translate: 0 -50%;
+  width: 16px; height: 16px; border-radius: 50%;
+  background: var(--papier); border: 3px solid var(--rouge);
+}
+.journal time { color: var(--muted); font-variant-numeric: tabular-nums; font-size: .95rem; }
+.journal .qui { overflow-wrap: anywhere; font-weight: 500; }
+.tag {
+  font-weight: 700; font-size: .85rem;
+  padding: 3px 12px; border-radius: 999px; border: 2px solid currentColor;
+  white-space: nowrap;
+}
+.tag.ok    { color: var(--turquoise); }
+.tag.info  { color: var(--rouge); }
+.tag.warn  { color: #A86F00; }
+.tag.bad   { color: var(--brique); }
+.vide { color: var(--muted); margin: 0; }
+
+/* ---------- responsive ---------- */
+@media (max-width: 860px) {
+  .auth { grid-template-columns: 1fr; }
+  .scene { min-height: 230px; padding: 24px; }
+  .scene p { display: none; }
+  .lantern { width: 190px; top: 55%; left: 78%; opacity: .9; }
+  .wordmark { font-size: 2.8rem; }
+  .card.identite, .card.mdp { grid-column: span 12; }
+  .identite dl { grid-template-columns: 1fr; gap: 2px; }
+  .identite dd { margin-bottom: 12px; }
+  .journal li { grid-template-columns: 1fr; gap: 4px; justify-items: start; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
